@@ -1,0 +1,339 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pygments Lexer for the Erbsland Configuration Language &mdash; Pygments Lexer for the Erbsland Configuration Language 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=82a976d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Examples" href="chapters/examples.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Pygments Lexer for the Erbsland Configuration Language
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="chapters/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Pygments Lexer for the Erbsland Configuration Language</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Pygments Lexer for the Erbsland Configuration Language</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pygments-lexer-for-the-erbsland-configuration-language">
+<h1>Pygments Lexer for the Erbsland Configuration Language<a class="headerlink" href="#pygments-lexer-for-the-erbsland-configuration-language" title="Link to this heading"></a></h1>
+<p>This package provides a <strong>Pygments Lexer</strong> for the <em>Erbsland Configuration Language (ECL)</em>.
+It is built directly on top of the original lexer from the <em>Erbsland Configuration Language Parser for Python</em>.
+Because of this, it fully supports all features of the language and produces a rich set of tokens for precise syntax highlighting.</p>
+</section>
+<section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>You can install the lexer from PyPI with:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>erbsland-conf-pygments
+</pre></div>
+</div>
+</section>
+<section id="demo">
+<h1>Demo<a class="headerlink" href="#demo" title="Link to this heading"></a></h1>
+<p>Below you can see a complete language overview.
+This example also includes cases with errors. Please note that name conflicts and name-path issues are <strong>not</strong> flagged as errors by the lexer itself.</p>
+<div class="highlight-erbsland-conf notranslate"><div class="highlight"><pre><span></span><span class="c1"># ▶︎ Meta Values must be at the top before any sections</span>
+<span class="nb">@version</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;1.0&quot;</span><span class="w">                           </span><span class="c1"># Optionally set the version</span>
+<span class="nb">@features</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;regex&quot;</span><span class="w">                        </span><span class="c1"># Also optionally, require certain features.</span>
+
+<span class="c1"># ▶︎ Section Definitions</span>
+<span class="p">[</span><span class="na">Main Settings</span><span class="p">]</span><span class="w">                           </span><span class="c1"># Interpreted as: main_settings</span>
+<span class="na">App Name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;ELCL Demo&quot;</span><span class="w">                     </span><span class="c1"># Name-Value Pair with Text Value</span>
+<span class="na">Version</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="w">                                </span><span class="c1"># Name-Value Pair with Integer Value</span>
+
+<span class="p">--[</span><span class="w"> </span><span class="na">Numbers</span><span class="w"> </span><span class="p">]---------</span><span class="w">                    </span><span class="c1"># &#39;-&#39; and spacing can be adding to sections</span>
+<span class="na">Decimal Value</span><span class="o">:</span><span class="w"> </span><span class="mi">42</span><span class="w">                         </span><span class="c1"># Integer Values with different formats</span>
+<span class="na">Hex Value</span><span class="o">:</span><span class="w"> </span><span class="mh">0x2A</span>
+<span class="na">Binary Value</span><span class="o">:</span><span class="w"> </span><span class="mb">0b101010</span>
+<span class="na">Large Number</span><span class="o">:</span><span class="w"> </span><span class="mi">1&#39;000&#39;000</span><span class="w">                   </span><span class="c1"># Digit separators for readability</span>
+
+<span class="p">[</span><span class="na">Features</span><span class="p">]</span><span class="w">                                </span><span class="c1"># ▶︎ Boolean Values using different synonyms</span>
+<span class="na">Feature Enabled</span><span class="o">:</span><span class="w"> </span><span class="l l-Boolean">true</span>
+<span class="na">Debug Mode</span><span class="o">:</span><span class="w"> </span><span class="l l-Boolean">On</span>
+<span class="na">Logging</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="l l-Boolean">Enabled</span><span class="w">                      </span><span class="c1"># &#39;=&#39; is an alternative to &#39;:&#39;</span>
+<span class="na">Maintenance Mode</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="l l-Boolean">no</span><span class="w">                     </span><span class="c1"># spacing around &#39;:&#39; and &#39;=&#39; is allowed</span>
+
+<span class="p">[</span><span class="na">Messages</span><span class="p">]</span><span class="w">                                </span><span class="c1"># ▶︎ Text Values with escape sequences</span>
+<span class="na">Welcome Message</span><span class="o">:</span><span class="w">    </span><span class="s2">&quot;Welcome to </span><span class="se">\&quot;</span><span class="s2">ELCL Demo</span><span class="se">\&quot;</span><span class="s2">!&quot;</span>
+<span class="na">Multi Line Support</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;First Line</span><span class="se">\n</span><span class="s2">Second Line&quot;</span>
+<span class="na">Unicode Example</span><span class="o">:</span><span class="w">    </span><span class="s2">&quot;Unicode test: </span><span class="se">\u{1F600}</span><span class="s2">&quot;</span><span class="w">  </span><span class="c1"># 😀 Emoji</span>
+
+<span class="p">[</span><span class="na">Server</span><span class="p">]</span><span class="w">                                  </span><span class="c1"># ▶︎ Subsections and Relative Sections</span>
+<span class="na">Host</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;localhost&quot;</span><span class="w">                         </span><span class="c1"># =&gt; &#39;server.host&#39;</span>
+<span class="na">Port</span><span class="o">:</span><span class="w"> </span><span class="mi">8080</span><span class="w">                                </span><span class="c1"># =&gt; &#39;server.port&#39;</span>
+<span class="p">[.</span><span class="na">Credentials</span><span class="p">]</span><span class="w">                            </span><span class="c1"># ▶︎ Relative subsection of Server</span>
+<span class="na">User</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span><span class="w">                             </span><span class="c1"># =&gt; &#39;server.credentials.user&#39;</span>
+<span class="na">Password</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;secret&quot;</span><span class="w">                        </span><span class="c1"># =&gt; &#39;server.credentials.password&#39;</span>
+
+<span class="p">[</span><span class="na">Name Rules</span><span class="p">]</span><span class="w">                              </span><span class="c1"># ▶︎ Name Rules</span>
+<span class="na">ValidName1</span><span class="o">:</span><span class="w">   </span><span class="s2">&quot;Starts with a letter&quot;</span>
+<span class="na">Valid_Name2</span><span class="o">:</span><span class="w">  </span><span class="s2">&quot;Uses letters, digits, underscores&quot;</span>
+<span class="na">Valid Name3</span><span class="o">:</span><span class="w">  </span><span class="s2">&quot;Spaces are converted to underscores&quot;</span>
+
+<span class="c1"># Invalid Names</span>
+<span class="err">1Invalid: &quot;Starts with a digit&quot;           # ERROR! Names must start with a letter</span>
+<span class="err">Invalid__Name: &quot;Consecutive underscores&quot;  # ERROR! No consecutive underscores</span>
+<span class="err">InvalidName_: &quot;Trailing underscore&quot;       # ERROR! No trailing underscores</span>
+
+<span class="p">[</span><span class="na">Config</span><span class="p">]</span><span class="w">                                  </span><span class="c1"># ▶︎ Name Conflicts</span>
+<span class="na">Setting</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Value1&quot;</span>
+<span class="na">Setting</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Value2&quot;</span><span class="w">                         </span><span class="c1"># ERROR! &#39;Setting&#39; is already defined in &#39;Config&#39;</span>
+
+<span class="p">[</span><span class="na">Config</span><span class="p">]</span><span class="w">                                  </span><span class="c1"># ERROR! &#39;Config&#39; section is already defined</span>
+<span class="na">NewSetting</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Value&quot;</span>
+
+<span class="p">[</span><span class="na">Wrong Value Placement</span><span class="p">]</span>
+<span class="na">BadValue</span><span class="o">:</span><span class="w">                                 </span><span class="c1"># ERROR! Value must be indented if on a new line</span>
+<span class="err">&quot;This is incorrect&quot;</span>
+
+<span class="p">[</span><span class="na">Floating Point Values</span><span class="p">]</span><span class="w">                   </span><span class="c1"># ▶︎ Floating-Point Values:</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="mf">0.</span><span class="w">                               </span><span class="c1"># As soon there is a decimal point,</span>
+<span class="na">Value B</span><span class="o">:</span><span class="w"> </span><span class="mf">.0</span><span class="w">                               </span><span class="c1"># the value is a floating point value.</span>
+<span class="na">Value C</span><span class="o">:</span><span class="w"> </span><span class="mf">12&#39;802.</span><span class="w">                          </span><span class="c1"># With digit separators</span>
+<span class="na">Value D</span><span class="o">:</span><span class="w"> </span><span class="mf">1.293&#39;281</span><span class="w">                        </span><span class="c1"># Fractional number with digit separators</span>
+<span class="na">Value E</span><span class="o">:</span><span class="w"> </span><span class="mf">12e+12</span><span class="w">                           </span><span class="c1"># Exponent notation</span>
+<span class="na">Value F</span><span class="o">:</span><span class="w"> </span><span class="mf">0.45E-7</span><span class="w">                          </span><span class="c1"># Exponent notation with decimal fraction</span>
+<span class="na">Value G</span><span class="o">:</span><span class="w"> </span><span class="mf">-Inf</span><span class="w">                             </span><span class="c1"># Negative infinity</span>
+<span class="na">Value H</span><span class="o">:</span><span class="w"> </span><span class="mf">NaN</span><span class="w">                              </span><span class="c1"># Not a number</span>
+
+<span class="p">[</span><span class="na">Byte Counts</span><span class="p">]</span><span class="w">                             </span><span class="c1"># ▶︎ Integers that are Byte Counts:</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="mi">1kb</span><span class="w">                              </span><span class="c1"># Equals 1&#39;000</span>
+<span class="na">Value B</span><span class="o">:</span><span class="w"> </span><span class="mi">540 TiB</span><span class="w">                          </span><span class="c1"># Equals 593&#39;736&#39;278&#39;999&#39;040</span>
+
+<span class="p">[</span><span class="na">Multiline Text</span><span class="p">]</span><span class="w">                          </span><span class="c1"># ▶︎ Multi-line Text Values:</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="dl">&quot;&quot;&quot;</span><span class="w">                              </span><span class="c1"># Must start on the next line ...</span>
+<span class="w">    </span><span class="s2">This is the first line of text.</span>
+<span class="w">    </span><span class="s2">This is the second line of text.</span>
+<span class="w">    </span><span class="dl">&quot;&quot;&quot;</span><span class="w">                                   </span><span class="c1"># Must end with &quot;&quot;&quot; on its own line.</span>
+<span class="na">Value B</span><span class="o">:</span><span class="w">                                  </span><span class="c1"># even better, start the value here</span>
+<span class="w">    </span><span class="dl">&quot;&quot;&quot;</span><span class="w">                                   </span><span class="c1"># First line sets indent sequence.</span>
+<span class="w">    </span><span class="s2">Another multi-line text value.</span>
+<span class="w">    </span><span class="s2">It spans multiple lines.</span>
+<span class="w">    </span><span class="dl">&quot;&quot;&quot;</span><span class="w">               </span><span class="c1"># Indent sequence, space to text and after the text is removed.</span>
+
+<span class="p">[</span><span class="na">Value Lists</span><span class="p">]</span><span class="w">                             </span><span class="c1"># ▶︎ Value Lists:</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="w">          </span><span class="c1"># Single-line list of integers</span>
+<span class="na">Value B</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;text&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="l l-Boolean">Yes</span><span class="w">                   </span><span class="c1"># Mixed type list</span>
+<span class="na">Rainbow Colors</span><span class="o">:</span><span class="w">                           </span><span class="c1"># Multi-line value list</span>
+<span class="w">    </span><span class="p">*</span><span class="w"> </span><span class="s2">&quot;Red&quot;</span>
+<span class="w">    </span><span class="p">*</span><span class="w"> </span><span class="s2">&quot;Orange&quot;</span>
+<span class="w">    </span><span class="p">*</span><span class="w"> </span><span class="s2">&quot;Yellow&quot;</span>
+<span class="w">    </span><span class="p">*</span><span class="w"> </span><span class="s2">&quot;Green&quot;</span>
+<span class="w">    </span><span class="p">*</span><span class="w"> </span><span class="s2">&quot;Blue&quot;</span>
+<span class="w">                                          </span><span class="c1"># ▶︎ List Sections:</span>
+<span class="p">*[</span><span class="na">Server</span><span class="p">.</span><span class="na">Connection</span><span class="p">]</span><span class="w">                      </span><span class="c1"># Asterik marks a list section</span>
+<span class="na">Name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Web Localhost&quot;</span>
+<span class="na">Port</span><span class="o">:</span><span class="w"> </span><span class="mi">8090</span>
+
+<span class="p">*[</span><span class="na">Server</span><span class="p">.</span><span class="na">Connection</span><span class="p">]*</span><span class="w">                     </span><span class="c1"># Second asterix, after section is valid</span>
+<span class="na">Name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Web Public&quot;</span>
+<span class="na">Port</span><span class="o">:</span><span class="w"> </span><span class="mi">80</span>
+
+<span class="p">---*[</span><span class="na">Server</span><span class="p">.</span><span class="na">Connection</span><span class="p">]*----------------</span><span class="w">  </span><span class="c1"># Can be combined with `-` as well</span>
+<span class="na">Name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Connector&quot;</span>
+<span class="na">Port</span><span class="o">:</span><span class="w"> </span><span class="mi">9010</span>
+<span class="w">                                          </span><span class="c1"># ▶︎ Text Names for Sections:</span>
+<span class="p">[</span><span class="na">Email Filter</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="nl">&quot;anna@example.com&quot;</span><span class="p">]</span><span class="w">       </span><span class="c1"># Text name in section</span>
+<span class="na">Reject</span><span class="o">:</span><span class="w"> </span><span class="l l-Boolean">Yes</span>
+
+<span class="p">[</span><span class="na">Email Filter</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="nl">&quot;bert@example.com&quot;</span><span class="p">]</span><span class="w">       </span><span class="c1"># Another text-named section</span>
+<span class="na">Reject</span><span class="o">:</span><span class="w"> </span><span class="l l-Boolean">No</span>
+<span class="na">Forward To</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;caesar@example.com&quot;</span>
+
+<span class="p">[</span><span class="na">Translations</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="na">jp</span><span class="p">]</span><span class="w">                       </span><span class="c1"># ▶︎ Text Names for Values:</span>
+<span class="nl">&quot;Good Morning!&quot;</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;おはようございます！&quot;</span>
+<span class="nl">&quot;Have a great day!&quot;</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;良い一日をお過ごしください！&quot;</span>
+<span class="nl">&quot;What is your name?&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;お名前は何ですか？&quot;</span>
+
+<span class="p">[</span><span class="na">Time Values</span><span class="p">]</span><span class="w">                             </span><span class="c1"># ▶︎ Time Values:</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="ld">01:23</span><span class="p">,</span><span class="w"> </span><span class="ld">23:59:01</span><span class="p">,</span><span class="w"> </span><span class="ld">04:27:09.003</span><span class="w">    </span><span class="c1"># Hours and minutes [:seconds [.fractions]]</span>
+<span class="na">Value D</span><span class="o">:</span><span class="w"> </span><span class="ld">01:23z</span><span class="p">,</span><span class="w"> </span><span class="ld">22:45:15z</span><span class="w">                </span><span class="c1"># UTC time indicated by &#39;z&#39;</span>
+<span class="na">Value G</span><span class="o">:</span><span class="w"> </span><span class="ld">12:01+02</span><span class="p">,</span><span class="w"> </span><span class="ld">17:31-03:30</span><span class="w">            </span><span class="c1"># Time with timezone offset in hours[:minutes]</span>
+<span class="na">Value I</span><span class="o">:</span><span class="w"> </span><span class="ld">t16:49:03z</span><span class="w">                       </span><span class="c1"># Optional &#39;t&#39; prefix for ISO compatibility</span>
+
+<span class="p">[</span><span class="na">Date Values</span><span class="p">]</span><span class="w">                             </span><span class="c1"># ▶︎ Date Values:</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="ld">2024-12-01</span><span class="w">                       </span><span class="c1"># Date in YYYY-MM-DD format</span>
+<span class="na">Value B</span><span class="o">:</span><span class="w"> </span><span class="ld">2018-01-14</span><span class="w">                       </span><span class="c1"># Another date</span>
+
+<span class="p">[</span><span class="na">DateTime Values</span><span class="p">]</span><span class="w">                         </span><span class="c1"># ▶︎ Date-Time Values:</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="ld">2024-11-19 17:45</span><span class="w">                 </span><span class="c1"># Date and time with hours and minutes</span>
+<span class="na">Value B</span><span class="o">:</span><span class="w"> </span><span class="ld">2024-11-19 23:59:01</span><span class="w">              </span><span class="c1"># Including seconds</span>
+<span class="na">Value C</span><span class="o">:</span><span class="w"> </span><span class="ld">2024-11-19 04:27:09.003</span><span class="w">          </span><span class="c1"># Including fractions of a second</span>
+<span class="na">Value D</span><span class="o">:</span><span class="w"> </span><span class="ld">2024-11-19t01:23z</span><span class="w">                </span><span class="c1"># Using &#39;t&#39; separator and UTC time</span>
+<span class="na">Value E</span><span class="o">:</span><span class="w"> </span><span class="ld">2024-11-19T22:45:15z</span><span class="w">             </span><span class="c1"># Using &#39;T&#39; separator and UTC time</span>
+
+<span class="p">[</span><span class="na">Code Text</span><span class="p">]</span><span class="w">                               </span><span class="c1"># ▶︎ Code Text Values:</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="sb">`return $name + &quot;\r\n&quot;;`</span><span class="w">         </span><span class="c1"># Single-line code text, no escape possible.</span>
+<span class="na">Value B</span><span class="o">:</span><span class="w"> </span><span class="dl">```</span><span class="w">                              </span><span class="c1"># Multi-line code text, must start on new line</span>
+<span class="w">    </span><span class="sb">function callback($name) {</span>
+<span class="w">    </span><span class="sb">    return $name + &quot;\r\n&quot;;</span>
+<span class="w">    </span><span class="sb">}</span>
+<span class="w">    </span><span class="dl">```</span><span class="w">                                   </span><span class="c1"># must end on its own line</span>
+<span class="na">Value C</span><span class="o">:</span><span class="w">                                  </span><span class="c1"># ... text can have single backticks</span>
+<span class="w">    </span><span class="dl">```</span><span class="nl">js</span><span class="w">                                 </span><span class="c1"># Language identifier is allowed</span>
+<span class="w">    </span><span class="sb">const overlay = document.createElement(&#39;div&#39;);</span>
+<span class="w">    </span><span class="sb">overlay.innerHTML = `</span>
+<span class="w">    </span><span class="sb">    &lt;div class=&quot;content&quot;&gt;</span>
+<span class="w">    </span><span class="sb">        &lt;span&gt;Name: ${name}&lt;/span&gt;</span>
+<span class="w">    </span><span class="sb">    &lt;/div&gt;</span>
+<span class="w">    </span><span class="sb">`;</span>
+<span class="w">    </span><span class="dl">```</span>
+
+<span class="p">[</span><span class="na">Byte Data Values</span><span class="p">]</span><span class="w">                        </span><span class="c1"># ▶︎ Byte-Data Values</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="sx">&lt;01b203c405&gt;</span><span class="w">                     </span><span class="c1"># Single-line byte-data</span>
+<span class="na">Value B</span><span class="o">:</span><span class="w"> </span><span class="sx">&lt; 01B2 03C4 05 &gt;</span><span class="w">                 </span><span class="c1"># Spacing between bytes is allowed</span>
+<span class="na">Value C</span><span class="o">:</span><span class="w"> </span><span class="sx">&lt;hex: 01 b2 03 c4 05&gt;</span><span class="w">            </span><span class="c1"># Optional &#39;hex:&#39; prefix</span>
+<span class="na">Value D</span><span class="o">:</span><span class="w"> </span><span class="dl">&lt;&lt;&lt;</span><span class="w">                              </span><span class="c1"># Multi-line byte-data</span>
+<span class="w">    </span><span class="sx">01b2 03c4 05a6</span><span class="w">                        </span><span class="c1"># Comments and line breaks are allowed</span>
+<span class="w">    </span><span class="sx">0728 390a 1b0c</span>
+<span class="w">    </span><span class="dl">&gt;&gt;&gt;</span>
+<span class="na">Value E</span><span class="o">:</span><span class="w"> </span><span class="dl">&lt;&lt;&lt;</span><span class="nb">hex</span><span class="w">                           </span><span class="c1"># Format specifier for multi-line byte-data</span>
+<span class="w">    </span><span class="sx">01b203c4 05a60728 390a1b0c</span>
+<span class="w">    </span><span class="dl">&gt;&gt;&gt;</span>
+<span class="w">                                          </span><span class="c1"># ▶︎ Include Meta Command</span>
+<span class="nb">@include</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;file:configurations/*.ecl&quot;</span><span class="w">     </span><span class="c1"># Include additional configuration files</span>
+
+<span class="p">[</span><span class="na">Regular Expressions</span><span class="p">]</span><span class="w">                     </span><span class="c1"># ▶ Regular Expressions</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="sr">/^m(a+)tch!$/</span><span class="w">                    </span><span class="c1"># Enclosed in `/` characters</span>
+<span class="na">Value B</span><span class="o">:</span><span class="w"> </span><span class="dl">///</span><span class="w">                              </span><span class="c1"># Multi-line is verbose, enclosed in `///`</span>
+<span class="w">    </span><span class="sr">^</span>
+<span class="w">    </span><span class="sr">m (a+) tch !</span>
+<span class="w">    </span><span class="sr">$</span>
+<span class="w">    </span><span class="dl">///</span><span class="w">                                   </span><span class="c1"># Must end on its own line.</span>
+
+<span class="p">[</span><span class="na">Time Deltas</span><span class="p">]</span><span class="w">                             </span><span class="c1"># ▶ Time Deltas</span>
+<span class="na">Value A</span><span class="o">:</span><span class="w"> </span><span class="ld">10s</span><span class="w">                              </span><span class="c1"># Integer with suffix, like `s`, `m`, `h`</span>
+<span class="na">Value B</span><span class="o">:</span><span class="w"> </span><span class="ld">59m</span><span class="w">                              </span><span class="c1"># Single `m` is minutes.</span>
+<span class="na">Value C</span><span class="o">:</span><span class="w"> </span><span class="ld">5 minutes</span><span class="w">                        </span><span class="c1"># Optional single space, long names</span>
+<span class="na">Value D</span><span class="o">:</span><span class="w"> </span><span class="ld">-4days</span><span class="w">                           </span><span class="c1"># Positive and negative values.</span>
+
+<span class="c1"># ▶ Validation Rules Support</span>
+<span class="c1"># ▶ Document Signatures</span>
+<span class="c1">#                        --→ more about these in the documentation.</span>
+</pre></div>
+</div>
+</section>
+<section id="more-topics">
+<h1>More Topics<a class="headerlink" href="#more-topics" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="chapters/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapters/installation.html#basic-installation">Basic Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapters/installation.html#python-version-support">Python Version Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapters/installation.html#using-a-virtual-environment">Using a Virtual Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapters/installation.html#upgrading-to-the-latest-version">Upgrading to the Latest Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/requirements.html">Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapters/requirements.html#runtime-requirements">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapters/requirements.html#development-requirements">Development Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/license.html">License</a></li>
+</ul>
+</div>
+</section>
+<section id="indices-and-tables">
+<h1>Indices and Tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="chapters/examples.html" class="btn btn-neutral float-right" title="Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
